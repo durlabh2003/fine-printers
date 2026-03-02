@@ -8,10 +8,8 @@ import { useNavigate } from 'react-router';
 
 export function Blog() {
   const navigate = useNavigate();
-  // Show 7 blogs total (1 featured + 6 regular) to fill the grid perfectly
-  const homeBlogs = blogPosts.slice(0, 7);
-  const featuredPost = homeBlogs.find(post => post.featured);
-  const regularPosts = homeBlogs.filter(post => !post.featured);
+  // Show exactly 6 blogs in a 3x2 grid on the home page
+  const homeBlogs = blogPosts.slice(0, 6);
 
   const handleReadMore = () => {
     navigate('/blogs');
@@ -39,76 +37,9 @@ export function Blog() {
           </p>
         </motion.div>
 
-        {/* Featured Post */}
-        {featuredPost && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="mb-16"
-          >
-            <Card className="overflow-hidden group cursor-pointer hover:shadow-2xl transition-shadow duration-300">
-              <div className="grid lg:grid-cols-2 gap-0">
-                <div className="relative overflow-hidden h-[400px] lg:h-auto">
-                  <ImageWithFallback
-                    src={featuredPost.image}
-                    alt={featuredPost.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-blue-600 text-white px-4 py-2 rounded-full text-sm font-medium">
-                      Featured
-                    </span>
-                  </div>
-                </div>
-                <div className="p-8 lg:p-12 flex flex-col justify-center">
-                  <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
-                    <span className="px-3 py-1 bg-blue-100 text-blue-600 rounded-full font-medium">
-                      {featuredPost.category}
-                    </span>
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4" />
-                      <span>{featuredPost.date}</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Clock className="w-4 h-4" />
-                      <span>{featuredPost.readTime}</span>
-                    </div>
-                  </div>
-                  <h3 className="text-3xl md:text-4xl font-bold mb-4 group-hover:text-blue-600 transition-colors">
-                    {featuredPost.title}
-                  </h3>
-                  <p className="text-gray-600 text-lg mb-6">
-                    {featuredPost.excerpt}
-                  </p>
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold">
-                        {featuredPost.author[0]}
-                      </div>
-                      <div>
-                        <div className="font-medium">{featuredPost.author}</div>
-                        <div className="text-sm text-gray-600">Author</div>
-                      </div>
-                    </div>
-                    <Button
-                      className="bg-gradient-to-r from-blue-600 to-purple-600"
-                      onClick={handleReadMore}
-                    >
-                      Read More
-                      <ArrowRight className="ml-2 w-4 h-4" />
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </Card>
-          </motion.div>
-        )}
-
-        {/* Regular Posts Grid */}
+        {/* Blogs Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {regularPosts.map((post, index) => (
+          {homeBlogs.map((post, index) => (
             <motion.div
               key={post.id}
               initial={{ opacity: 0, y: 20 }}
