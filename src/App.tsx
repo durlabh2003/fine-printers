@@ -1,10 +1,7 @@
+import { BrowserRouter, Routes, Route } from 'react-router';
 import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { Services } from './components/Services';
-import { About } from './components/About';
-import { Portfolio } from './components/Portfolio';
-import { Blog } from './components/Blog';
-import { Contact } from './components/Contact';
+import { Home } from './pages/Home';
+import { BlogsPage } from './pages/BlogsPage';
 import { Footer } from './components/Footer';
 import { SEO } from './components/SEO';
 import { Sitemap } from './components/Sitemap';
@@ -13,23 +10,19 @@ import { LoadingScreen } from './components/LoadingScreen';
 
 export default function App() {
   return (
-    <>
+    <BrowserRouter>
       <LoadingScreen />
       <div className="min-h-screen bg-white">
         <SEO />
         <Sitemap />
         <Header />
-        <main>
-          <Hero />
-          <Services />
-          <About />
-          <Portfolio />
-          <Blog />
-          <Contact />
-        </main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/blogs" element={<BlogsPage />} />
+        </Routes>
         <Footer />
         <LiveChat />
       </div>
-    </>
+    </BrowserRouter>
   );
 }

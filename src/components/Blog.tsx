@@ -3,79 +3,20 @@ import { Calendar, ArrowRight, Clock } from 'lucide-react';
 import { Card } from './ui/card';
 import { Button } from './ui/button';
 import { ImageWithFallback } from './figma/ImageWithFallback';
+import { blogPosts } from '../data/blogs';
+import { useNavigate } from 'react-router';
 
 export function Blog() {
-  const blogPosts = [
-    {
-      id: 1,
-      title: 'Top 10 Printing Trends for 2026: What Businesses Need to Know',
-      excerpt: 'Discover the latest printing innovations and trends that are shaping the industry this year, from sustainable materials to digital integration.',
-      image: 'https://images.unsplash.com/photo-1770017863955-56a1501a3c93?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxncmFwaGljJTIwZGVzaWduJTIwcHJpbnRpbmd8ZW58MXx8fHwxNzcxNDAxMDY4fDA&ixlib=rb-4.1.0&q=80&w=1080',
-      author: 'Priya Sharma',
-      date: 'Feb 15, 2026',
-      readTime: '5 min read',
-      category: 'Industry Trends',
-      featured: true,
-    },
-    {
-      id: 2,
-      title: 'How to Choose the Right Paper Stock for Your Print Project',
-      excerpt: 'A comprehensive guide to understanding paper weights, finishes, and textures to make your printed materials stand out.',
-      image: 'https://www.dropbox.com/scl/fi/tyqmqsfx8mwfvr0viti2i/HowToChooseTheRightPaperStockForYourPrintProject.jpg.jpeg?rlkey=cebggix3m7u1a7irau6fk14ic&st=1dwbdtu2&raw=1',
-      author: 'Rahul Verma',
-      date: 'Feb 12, 2026',
-      readTime: '7 min read',
-      category: 'Tips & Guides',
-      featured: false,
-    },
-    {
-      id: 3,
-      title: 'The Environmental Impact of Printing: Our Commitment to Sustainability',
-      excerpt: 'Learn about our eco-friendly printing practices and how we\'re reducing our carbon footprint while maintaining quality.',
-      image: 'https://www.dropbox.com/scl/fi/qlnbpne88ovozcj0h661d/TheEnvironmentalImpactOfPrintingOurCommitmentToSustainability.jpg.jpeg?rlkey=5vav5clw9yz8wh8id8oir7q8z&st=eicnrdje&raw=1',
-      author: 'Anjali Gupta',
-      date: 'Feb 10, 2026',
-      readTime: '6 min read',
-      category: 'Sustainability',
-      featured: false,
-    },
-    {
-      id: 4,
-      title: 'Digital vs Offset Printing: Which is Right for Your Business?',
-      excerpt: 'Compare the pros and cons of digital and offset printing to determine the best option for your specific needs and budget.',
-      image: 'https://www.dropbox.com/scl/fi/fka45sznlcd8c18rtxap8/Digital_VS_OffsetPrintingWhichIsRightForYourBusiness.jpg.jpeg?rlkey=y2g0ozw9840944b3u53j639hw&st=t7l9d4xw&raw=1',
-      author: 'Vikram Singh',
-      date: 'Feb 8, 2026',
-      readTime: '8 min read',
-      category: 'Technology',
-      featured: false,
-    },
-    {
-      id: 5,
-      title: 'Design Tips for Creating Eye-Catching Business Cards',
-      excerpt: 'Essential design principles and common mistakes to avoid when creating business cards that leave a lasting impression.',
-      image: 'https://www.dropbox.com/scl/fi/suue10ufaxt9oqs8gx6dz/DesignTpsForCreatingEye-CatchingBusinessCards.jpg.jpeg?rlkey=9qfkxdefzltx8pogxs5l0x6nf&st=l7eam0z7&raw=1',
-      author: 'Neha Patel',
-      date: 'Feb 5, 2026',
-      readTime: '5 min read',
-      category: 'Design',
-      featured: false,
-    },
-    {
-      id: 6,
-      title: 'Maximizing ROI with Strategic Print Marketing Campaigns',
-      excerpt: 'Discover how to create effective print marketing strategies that deliver measurable results and high return on investment.',
-      image: 'https://www.dropbox.com/scl/fi/6lc0gnwoqcs05ck1iibhv/MaximizingROI_WithStrategicPrintMarketingCampaigns.jpg.jpeg?rlkey=hysx83yyvpgcsbiov26273z6o&st=arhelpbs&raw=1',
-      author: 'Arjun Mehta',
-      date: 'Feb 1, 2026',
-      readTime: '10 min read',
-      category: 'Marketing',
-      featured: false,
-    },
-  ];
+  const navigate = useNavigate();
+  // Show 7 blogs total (1 featured + 6 regular) to fill the grid perfectly
+  const homeBlogs = blogPosts.slice(0, 7);
+  const featuredPost = homeBlogs.find(post => post.featured);
+  const regularPosts = homeBlogs.filter(post => !post.featured);
 
-  const featuredPost = blogPosts.find(post => post.featured);
-  const regularPosts = blogPosts.filter(post => !post.featured);
+  const handleReadMore = () => {
+    navigate('/blogs');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <section id="blog" className="py-20 bg-gradient-to-b from-gray-50 to-white">
@@ -151,7 +92,10 @@ export function Blog() {
                         <div className="text-sm text-gray-600">Author</div>
                       </div>
                     </div>
-                    <Button className="bg-gradient-to-r from-blue-600 to-purple-600">
+                    <Button
+                      className="bg-gradient-to-r from-blue-600 to-purple-600"
+                      onClick={handleReadMore}
+                    >
                       Read More
                       <ArrowRight className="ml-2 w-4 h-4" />
                     </Button>
@@ -209,8 +153,13 @@ export function Blog() {
                       </div>
                       <span className="text-sm font-medium">{post.author}</span>
                     </div>
-                    <Button variant="ghost" size="sm" className="group-hover:text-blue-600">
-                      Read
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      className="group-hover:text-blue-600"
+                      onClick={handleReadMore}
+                    >
+                      Read More
                       <ArrowRight className="ml-1 w-4 h-4" />
                     </Button>
                   </div>
@@ -219,6 +168,23 @@ export function Blog() {
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          className="mt-16 text-center"
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+        >
+          <Button
+            size="lg"
+            variant="outline"
+            className="border-2 border-blue-600 text-blue-600 hover:bg-blue-600 hover:text-white transition-all duration-300 rounded-full px-8"
+            onClick={handleReadMore}
+          >
+            View All Insights
+            <ArrowRight className="ml-2 w-5 h-5" />
+          </Button>
+        </motion.div>
       </div>
     </section>
   );
